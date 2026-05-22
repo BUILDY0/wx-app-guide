@@ -1,0 +1,65 @@
+<!-- pages/notes/list/list.wxml -->
+<view class="container" bindtap="onCloseMenu">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-icon">🔍</view>
+    <input
+      class="search-input"
+      placeholder="搜索标题或内容"
+      value="{{keyword}}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+    />
+    <view class="search-clear" wx:if="{{keyword}}" catchtap="onClearSearch">×</view>
+  </view>
+
+  <!-- 笔记数量统计 -->
+  <view class="meta-line">
+    <text>共 {{filteredNotes.length}} 条笔记</text>
+    <text class="meta-tip">长按可显示操作</text>
+  </view>
+
+  <!-- 列表 -->
+  <view class="list" wx:if="{{filteredNotes.length > 0}}">
+    <view
+      class="note {{activeId === item.id ? 'active' : ''}}"
+      wx:for="{{filteredNotes}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      catchtap="onEdit"
+      bindlongpress="onLongPress"
+    >
+      <view class="note-main">
+        <view class="note-head">
+          <view class="note-title ellipsis">
+            <text wx:if="{{item.starred}}" class="star">⭐</text>
+            {{item.title || '无标题'}}
+          </view>
+          <view class="note-time">{{item.timeText}}</view>
+        </view>
+        <view class="note-preview ellipsis-2" wx:if="{{item.preview}}">
+          {{item.preview}}
+        </view>
+        <view class="note-preview empty-content" wx:else>暂无内容</view>
+      </view>
+
+      <!-- 操作菜单（长按弹出） -->
+      <view class="note-actions" wx:if="{{activeId === item.id}}" catchtap="onCloseMenu">
+        <view class="action star-btn" data-id="{{item.id}}" catchtap="onToggleStar">
+          {{item.starred ? '取消收藏' : '⭐ 收藏'}}
+        </view>
+        <view class="action danger" data-id="{{item.id}}" catchtap="onDelete">🗑 删除</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">📭</view>
+    <view class="empty-title">{{keyword ? '没有匹配的笔记' : '还没有笔记'}}</view>
+    <view class="empty-desc">{{keyword ? '试试换个关键字' : '点击右下角按钮新建一条吧'}}</view>
+  </view>
+
+  <!-- 浮动新建按钮 -->
+  <view class="fab" catchtap="onCreate">+</view>
+</view>

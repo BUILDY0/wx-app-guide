@@ -1,0 +1,178 @@
+/* pages/notes/list/list.wxss */
+
+.container {
+  /* 底部 padding = tabBar 高度 + 浮动按钮高度 + 间距，避免最后一条被遮挡 */
+  padding-bottom: calc(280rpx + env(safe-area-inset-bottom));
+}
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 40rpx;
+  padding: 12rpx 24rpx;
+  margin-bottom: 18rpx;
+  box-shadow: 0 4rpx 14rpx rgba(0, 0, 0, 0.04);
+}
+
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+  color: var(--text-3);
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  height: 60rpx;
+}
+
+.search-clear {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #ddd;
+  color: #fff;
+  text-align: center;
+  line-height: 36rpx;
+  font-size: 32rpx;
+}
+
+/* meta */
+.meta-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: var(--text-3);
+  padding: 0 12rpx 18rpx;
+}
+
+.meta-tip {
+  color: var(--text-3);
+}
+
+/* 列表 */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.note {
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  position: relative;
+  transition: all 0.2s;
+}
+
+.note.active {
+  transform: translateY(-2rpx);
+  box-shadow: 0 8rpx 24rpx rgba(79, 140, 255, 0.18);
+}
+
+.note-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.note-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-1);
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.star {
+  margin-right: 6rpx;
+}
+
+.note-time {
+  font-size: 22rpx;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.note-preview {
+  font-size: 26rpx;
+  color: var(--text-2);
+  line-height: 1.55;
+}
+
+.empty-content {
+  color: var(--text-3);
+  font-style: italic;
+}
+
+/* 操作菜单 */
+.note-actions {
+  display: flex;
+  margin-top: 18rpx;
+  border-top: 1rpx solid var(--border);
+  padding-top: 14rpx;
+}
+
+.action {
+  flex: 1;
+  text-align: center;
+  font-size: 26rpx;
+  padding: 16rpx 0;
+  color: var(--primary);
+  border-right: 1rpx solid var(--border);
+}
+
+.action:last-child {
+  border-right: none;
+}
+
+.action.danger {
+  color: var(--danger);
+}
+
+/* 空状态 */
+.empty-state {
+  padding: 160rpx 40rpx;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  color: var(--text-1);
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: var(--text-3);
+}
+
+/* 浮动按钮 */
+/* tabBar 高度 110rpx + 安全区 + 30rpx 视觉间距，避免与底部 tabBar 重合 */
+.fab {
+  position: fixed;
+  right: 40rpx;
+  bottom: calc(140rpx + env(safe-area-inset-bottom));
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f8cff, #6aa6ff);
+  color: #fff;
+  font-size: 70rpx;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(79, 140, 255, 0.5);
+  z-index: 50;
+}

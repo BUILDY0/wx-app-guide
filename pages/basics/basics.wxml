@@ -1,0 +1,153 @@
+<!-- pages/basics/basics.wxml -->
+<view class="container">
+  <!-- 1. 数据绑定 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="section-num">1</view>
+      <view class="section-name">数据绑定 {{'{{}}'}}</view>
+    </view>
+    <view class="card">
+      <view class="row">昵称：<text class="hl">{{nickname}}</text></view>
+      <view class="row">年龄：<text class="hl">{{age}}</text>（明年：{{age + 1}}）</view>
+      <view class="row">
+        会员：
+        <text class="hl {{isVip ? 'success' : 'muted'}}">
+          {{isVip ? '✅ VIP 用户' : '普通用户'}}
+        </text>
+      </view>
+      <button class="btn btn-plain" bindtap="onChangeName">切换昵称</button>
+    </view>
+  </view>
+
+  <!-- 2. 事件绑定 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="section-num">2</view>
+      <view class="section-name">事件绑定（bindtap / catchtap）</view>
+    </view>
+    <view class="card" bindtap="onParentTap">
+      <view class="hint">👆 整张卡片绑定了 bindtap，但下方 - 按钮使用 catchtap 阻止了冒泡</view>
+      <view class="counter">
+        <button class="circle-btn" catchtap="onSub">-</button>
+        <view class="counter-num">{{counter}}</view>
+        <button class="circle-btn primary" bindtap="onAdd">+</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. 列表渲染 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="section-num">3</view>
+      <view class="section-name">列表渲染（wx:for + wx:key）</view>
+    </view>
+    <view class="card">
+      <view
+        class="todo-item"
+        wx:for="{{todoList}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onToggleTodo"
+      >
+        <view class="checkbox {{item.done ? 'checked' : ''}}">
+          <text wx:if="{{item.done}}">✓</text>
+        </view>
+        <view class="todo-text {{item.done ? 'done' : ''}}">{{item.text}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. 条件渲染 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="section-num">4</view>
+      <view class="section-name">条件渲染（wx:if vs hidden）</view>
+    </view>
+    <view class="card">
+      <view class="tab-line">
+        <view
+          class="tab-item {{tab === 'wxif' ? 'active' : ''}}"
+          data-key="wxif"
+          bindtap="onSwitchTab"
+        >wx:if</view>
+        <view
+          class="tab-item {{tab === 'hidden' ? 'active' : ''}}"
+          data-key="hidden"
+          bindtap="onSwitchTab"
+        >hidden</view>
+      </view>
+      <view class="hint">
+        wx:if 会真正销毁/重建节点；hidden 仅切换显隐（display:none），频繁切换更高效
+      </view>
+      <view class="demo-box" wx:if="{{tab === 'wxif'}}">📦 我是 wx:if 渲染的内容</view>
+      <view class="demo-box" hidden="{{tab !== 'hidden'}}">🪄 我是 hidden 控制的内容</view>
+    </view>
+  </view>
+
+  <!-- 5. 表单输入 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="section-num">5</view>
+      <view class="section-name">表单输入与受控组件</view>
+    </view>
+    <view class="card">
+      <input
+        class="input"
+        placeholder="试着输入点什么..."
+        value="{{inputText}}"
+        bindinput="onInputChange"
+      />
+      <view class="row">实时长度：<text class="hl">{{inputText.length}}</text> / 50</view>
+      <view class="row">实时内容：<text class="muted">{{inputText || '（空）'}}</text></view>
+    </view>
+  </view>
+
+  <!-- 6. setData 路径写法 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="section-num">6</view>
+      <view class="section-name">setData 路径写法（对象局部更新）</view>
+    </view>
+    <view class="card">
+      <view class="row">姓名：<text class="hl">{{user.profile.name}}</text></view>
+      <view class="row">城市：<text class="hl">{{user.profile.city}}</text></view>
+      <view class="hint">点击下方按钮，仅更新 user.profile.city 字段</view>
+      <button class="btn" bindtap="onUpdateCity">随机切换城市</button>
+    </view>
+  </view>
+
+  <!-- 7. 自定义组件 -->
+  <view class="section">
+    <view class="section-head">
+      <view class="section-num">7</view>
+      <view class="section-name">自定义组件（封装 + 复用）</view>
+    </view>
+
+    <!-- 用法 1：g-card 作为容器，slot 放入自定义内容 -->
+    <g-card title="g-card 组件" subtitle="支持 title / subtitle / extra / footer 多个槽位">
+      <!-- 默认 slot：卡片正文 -->
+      <view class="row">这是放进默认 slot 的正文内容。</view>
+      <view class="row muted">把"重复结构"封装成组件，业务页面只关注业务逻辑。</view>
+
+      <!-- 具名 slot extra：头部右侧 -->
+      <view slot="extra" class="tag">v1.0</view>
+
+      <!-- 具名 slot footer：底部操作 -->
+      <view slot="footer" class="row muted">slot=footer 在这里展示</view>
+    </g-card>
+
+    <!-- 用法 2：g-counter 受控组件，bind:change 接收变更 -->
+    <g-card title="g-counter 步进器" subtitle="父页面通过 bind:change 接收事件">
+      <view class="flex-between">
+        <view>当前数量：<text class="hl">{{qty}}</text></view>
+        <g-counter
+          value="{{qty}}"
+          min="{{1}}"
+          max="{{10}}"
+          bind:change="onQtyChange"
+        />
+      </view>
+      <view class="hint">外部把 qty 传给组件，组件内部点击 +/- 后通过 triggerEvent('change') 通知外部更新</view>
+    </g-card>
+  </view>
+</view>

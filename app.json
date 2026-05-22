@@ -1,0 +1,49 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/basics/basics",
+    "pages/api-demo/api-demo",
+    "pages/notes/list/list",
+    "pages/notes/edit/edit",
+    "pages/shop/list/list",
+    "pages/shop/detail/detail",
+    "pages/shop/cart/cart",
+    "pages/shop/checkout/checkout",
+    "pages/about/about"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "小程序新手教学",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f8fa"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#4f8cff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "学习"
+      },
+      {
+        "pagePath": "pages/notes/list/list",
+        "text": "记事本"
+      },
+      {
+        "pagePath": "pages/shop/list/list",
+        "text": "商城"
+      },
+      {
+        "pagePath": "pages/about/about",
+        "text": "关于"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

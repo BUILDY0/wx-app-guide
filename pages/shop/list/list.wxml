@@ -1,0 +1,55 @@
+<!-- pages/shop/list/list.wxml -->
+<view class="container">
+  <!-- 分类 Tab -->
+  <scroll-view scroll-x class="category-bar" enable-flex>
+    <view
+      class="category-item {{activeCategory === item.key ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onSwitchCategory"
+    >
+      {{item.name}}
+    </view>
+  </scroll-view>
+
+  <!-- 商品网格 -->
+  <view class="product-grid">
+    <view
+      class="product-card"
+      wx:for="{{products}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onEnterDetail"
+      hover-class="product-card-hover"
+      hover-stay-time="50"
+    >
+      <view class="cover" style="background: {{item.bg}};">
+        <text class="cover-emoji">{{item.cover}}</text>
+        <view class="discount-tag">{{item.discount}}</view>
+      </view>
+      <view class="product-body">
+        <view class="product-name ellipsis-2">{{item.name}}</view>
+        <view class="product-tags">
+          <view class="mini-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</view>
+        </view>
+        <view class="product-bottom">
+          <view class="price-line">
+            <text class="price-cur">¥{{item.priceText}}</text>
+            <text class="price-old">¥{{item.originPriceText}}</text>
+          </view>
+          <view class="add-btn" data-id="{{item.id}}" catchtap="onQuickAdd">+</view>
+        </view>
+        <view class="sales">已售 {{item.sales}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{products.length === 0}}">该分类暂无商品</view>
+
+  <!-- 购物车浮标 -->
+  <view class="cart-fab" catchtap="onGoCart">
+    <view class="cart-icon">🛒</view>
+    <view class="cart-badge" wx:if="{{cartCount > 0}}">{{cartCount > 99 ? '99+' : cartCount}}</view>
+  </view>
+</view>

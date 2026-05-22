@@ -1,0 +1,128 @@
+/* pages/about/about.wxss */
+
+.profile {
+  text-align: center;
+  padding: 60rpx 0 40rpx;
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  margin: 0 auto 24rpx;
+  background: linear-gradient(135deg, #4f8cff, #6aa6ff);
+  border-radius: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 96rpx;
+  box-shadow: 0 8rpx 24rpx rgba(79, 140, 255, 0.4);
+}
+
+.app-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.app-version {
+  font-size: 24rpx;
+  color: var(--text-3);
+  margin-top: 6rpx;
+}
+
+.app-slogan {
+  font-size: 26rpx;
+  color: var(--text-2);
+  margin-top: 14rpx;
+}
+
+.section {
+  margin-bottom: 28rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-1);
+  margin: 16rpx 8rpx 14rpx;
+}
+
+.knowledge-card {
+  padding: 8rpx 28rpx;
+}
+
+.kn-item {
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.kn-item:last-child {
+  border-bottom: none;
+}
+
+.kn-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-bottom: 6rpx;
+}
+
+.kn-desc {
+  font-size: 24rpx;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+/* 链接 */
+.link-item {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+}
+
+.link-info {
+  flex: 1;
+}
+
+.link-name {
+  font-size: 28rpx;
+  color: var(--text-1);
+  font-weight: 500;
+}
+
+.link-url {
+  font-size: 22rpx;
+  color: var(--text-3);
+  margin-top: 4rpx;
+}
+
+.link-action {
+  font-size: 24rpx;
+  color: var(--primary);
+  padding: 6rpx 16rpx;
+  border: 1rpx solid var(--primary);
+  border-radius: 20rpx;
+}
+
+/* 危险按钮 */
+.danger-btn {
+  background: #fff;
+  color: var(--danger);
+  font-size: 28rpx;
+  height: 90rpx;
+  border-radius: 16rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.danger-btn::after { border: none; }
+
+.copyright {
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-3);
+  padding: 60rpx 0 20rpx;
+}

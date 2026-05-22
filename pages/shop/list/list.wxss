@@ -1,0 +1,189 @@
+/* pages/shop/list/list.wxss */
+
+.container {
+  /* 底部 padding = tabBar 高度 + 浮动按钮高度 + 间距，避免最后一行商品被遮挡 */
+  padding: 24rpx 24rpx calc(280rpx + env(safe-area-inset-bottom));
+}
+
+/* 分类栏：scroll-view 必须显式设置高度，否则会有默认高度撑开顶部 */
+.category-bar {
+  white-space: nowrap;
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 14rpx rgba(0, 0, 0, 0.04);
+  display: flex;
+  /* 64rpx item 高度 + 上下各 8rpx padding */
+  height: 80rpx;
+  box-sizing: border-box;
+}
+
+.category-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 64rpx;
+  padding: 0 32rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+  border-radius: 12rpx;
+  transition: all 0.2s;
+}
+
+.category-item.active {
+  background: linear-gradient(135deg, #4f8cff, #6aa6ff);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4rpx 10rpx rgba(79, 140, 255, 0.4);
+}
+
+/* 商品网格 */
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 仅用 opacity 做按下反馈，避免 transform 触发图层提升导致跳转时残留白块 */
+.product-card-hover {
+  opacity: 0.7;
+}
+
+.cover {
+  position: relative;
+  height: 280rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-emoji {
+  font-size: 140rpx;
+  line-height: 1;
+}
+
+.discount-tag {
+  position: absolute;
+  left: 16rpx;
+  top: 16rpx;
+  background: rgba(238, 10, 36, 0.92);
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+}
+
+.product-body {
+  padding: 16rpx 20rpx 20rpx;
+}
+
+.product-name {
+  font-size: 28rpx;
+  color: var(--text-1);
+  font-weight: 500;
+  line-height: 1.4;
+  height: 80rpx;
+}
+
+.product-tags {
+  display: flex;
+  margin-top: 8rpx;
+  gap: 8rpx;
+  flex-wrap: wrap;
+  min-height: 36rpx;
+}
+
+.mini-tag {
+  display: inline-block;
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+  background: #fff2e8;
+  color: #ff7d33;
+  font-size: 20rpx;
+}
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10rpx;
+}
+
+.price-cur {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+.price-old {
+  font-size: 22rpx;
+  color: var(--text-3);
+  text-decoration: line-through;
+  margin-left: 8rpx;
+}
+
+.add-btn {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f8cff, #6aa6ff);
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 10rpx rgba(79, 140, 255, 0.4);
+}
+
+.sales {
+  font-size: 22rpx;
+  color: var(--text-3);
+  margin-top: 6rpx;
+}
+
+/* 购物车浮标 */
+/* 与记事本页 .fab 保持同尺寸/同位置，避免 tab 切换时按钮发生跳变 */
+.cart-fab {
+  position: fixed;
+  right: 40rpx;
+  bottom: calc(140rpx + env(safe-area-inset-bottom));
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-icon {
+  font-size: 50rpx;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6rpx;
+  right: -6rpx;
+  min-width: 36rpx;
+  height: 36rpx;
+  padding: 0 8rpx;
+  border-radius: 18rpx;
+  background: var(--danger);
+  color: #fff;
+  font-size: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}

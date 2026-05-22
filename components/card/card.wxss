@@ -1,0 +1,59 @@
+/* components/card/card.wxss */
+
+/* 注意：组件样式默认是隔离的，外部样式不会渗透进来 */
+
+.g-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  margin-bottom: 24rpx;
+}
+
+.g-card.compact {
+  padding: 16rpx 24rpx;
+}
+
+.g-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+
+.g-card__title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.g-card__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.g-card__subtitle {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.g-card__extra {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.g-card__body {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.g-card__footer:empty {
+  display: none;
+}
+
+.g-card__footer:not(:empty) {
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #ebedf0;
+}

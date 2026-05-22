@@ -1,0 +1,68 @@
+<!-- pages/shop/cart/cart.wxml -->
+<view class="container">
+  <!-- 商品列表 -->
+  <block wx:if="{{cart.length > 0}}">
+    <view class="cart-list">
+      <view
+        class="cart-item"
+        wx:for="{{cart}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindlongpress="onLongPressItem"
+      >
+        <!-- 勾选框 -->
+        <view class="check {{item.checked ? 'checked' : ''}}" data-id="{{item.id}}" catchtap="onToggleItem">
+          <text wx:if="{{item.checked}}">✓</text>
+        </view>
+
+        <!-- 封面 -->
+        <view class="item-cover" style="background: {{item.bg}};" data-id="{{item.id}}" catchtap="onItemTap">
+          <text class="cover-emoji">{{item.cover}}</text>
+        </view>
+
+        <!-- 信息 -->
+        <view class="item-info">
+          <view class="item-name ellipsis-2">{{item.name}}</view>
+          <view class="item-desc ellipsis">{{item.desc}}</view>
+          <view class="item-bottom">
+            <text class="item-price">¥{{item.priceText}}</text>
+            <view class="stepper">
+              <view class="stepper-btn" data-id="{{item.id}}" catchtap="onMinus">−</view>
+              <view class="stepper-num">{{item.count}}</view>
+              <view class="stepper-btn" data-id="{{item.id}}" catchtap="onPlus">+</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="tip">长按商品可移除</view>
+
+    <!-- 结算栏 -->
+    <view class="checkout-bar">
+      <view class="all-check" bindtap="onToggleAll">
+        <view class="check {{allChecked ? 'checked' : ''}}">
+          <text wx:if="{{allChecked}}">✓</text>
+        </view>
+        <text class="all-text">全选</text>
+      </view>
+      <view class="total-info">
+        <view class="total-line">
+          合计：<text class="total-num">¥{{totalPrice}}</text>
+        </view>
+        <view class="total-sub">不含运费</view>
+      </view>
+      <button class="checkout-btn {{totalCount === 0 ? 'disabled' : ''}}" bindtap="onCheckout">
+        去结算({{totalCount}})
+      </button>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">🛒</view>
+    <view class="empty-title">购物车是空的</view>
+    <view class="empty-desc">快去挑几件喜欢的商品吧</view>
+    <button class="btn" bindtap="onGoShopping">去逛逛</button>
+  </view>
+</view>

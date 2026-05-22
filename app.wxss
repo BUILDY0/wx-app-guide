@@ -1,0 +1,149 @@
+/**
+ * app.wxss —— 全局样式
+ * 知识点：
+ *  1) WXSS 是小程序的 CSS，相对于 CSS 多了 rpx 单位（自适应屏幕）
+ *  2) 1rpx ≈ 屏幕宽度的 1/750
+ *  3) app.wxss 中定义的样式会作用于所有页面（页面 .wxss 优先级更高）
+ */
+
+/* ========== 全局 CSS 变量（统一主题） ========== */
+page {
+  --primary: #4f8cff;
+  --primary-light: #e8f1ff;
+  --success: #07c160;
+  --warning: #ff976a;
+  --danger: #ee0a24;
+  --text-1: #1a1a1a;
+  --text-2: #666666;
+  --text-3: #999999;
+  --bg: #f7f8fa;
+  --card-bg: #ffffff;
+  --border: #ebedf0;
+
+  background-color: var(--bg);
+  color: var(--text-1);
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  line-height: 1.55;
+  /* 防止字体被系统放大 */
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ========== 通用工具类 ========== */
+.container {
+  min-height: 100vh;
+  padding: 24rpx 24rpx calc(140rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 20rpx;
+  padding: 28rpx 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  margin-bottom: 24rpx;
+}
+
+.flex-row {
+  display: flex;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.text-muted {
+  color: var(--text-3);
+}
+
+.text-danger {
+  color: var(--danger);
+}
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  background: var(--primary-light);
+  color: var(--primary);
+  margin-right: 10rpx;
+}
+
+/* 通用按钮（覆盖原生 button 默认样式） */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 80rpx;
+  padding: 0 36rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn-plain {
+  background: #fff;
+  color: var(--primary);
+  border: 2rpx solid var(--primary);
+}
+
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+}
+
+/* 单行省略 */
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 多行省略 */
+.ellipsis-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 分割线 */
+.hr {
+  height: 1rpx;
+  background: var(--border);
+  margin: 16rpx 0;
+}
+
+/* 空状态 */
+.empty {
+  padding: 120rpx 0;
+  text-align: center;
+  color: var(--text-3);
+  font-size: 26rpx;
+}

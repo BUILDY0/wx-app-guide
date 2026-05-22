@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "基础语法",
+  "usingComponents": {
+    "g-card": "/components/card/card",
+    "g-counter": "/components/counter/counter"
+  }
+}

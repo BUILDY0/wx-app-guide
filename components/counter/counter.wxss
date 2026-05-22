@@ -1,0 +1,35 @@
+/* components/counter/counter.wxss */
+
+.g-counter {
+  display: inline-flex;
+  align-items: center;
+  background: #fafbfc;
+  border-radius: 30rpx;
+  overflow: hidden;
+  border: 1rpx solid #ebedf0;
+}
+
+.g-counter.is-disabled {
+  opacity: 0.5;
+}
+
+.g-counter__btn {
+  width: 64rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #1a1a1a;
+}
+
+.g-counter__btn.is-end {
+  color: #ccc;
+}
+
+.g-counter__num {
+  width: 80rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #1a1a1a;
+}

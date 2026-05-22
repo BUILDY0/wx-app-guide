@@ -1,0 +1,48 @@
+<!-- pages/notes/edit/edit.wxml -->
+<view class="container">
+  <view class="form-card">
+    <!-- 标题 -->
+    <view class="field">
+      <input
+        class="title-input"
+        placeholder="输入标题..."
+        value="{{title}}"
+        bindinput="onTitleInput"
+        maxlength="{{titleMax}}"
+      />
+      <view class="counter">{{title.length}}/{{titleMax}}</view>
+    </view>
+
+    <view class="hr"></view>
+
+    <!-- 内容 -->
+    <view class="field">
+      <textarea
+        class="content-input"
+        placeholder="开始记录你的想法..."
+        value="{{content}}"
+        bindinput="onContentInput"
+        maxlength="{{contentMax}}"
+        auto-height
+      />
+      <view class="counter">{{content.length}}/{{contentMax}}</view>
+    </view>
+  </view>
+
+  <!-- 收藏切换 -->
+  <view class="star-card" bindtap="onToggleStar">
+    <view class="star-text">
+      <view class="star-title">收藏笔记</view>
+      <view class="star-desc">收藏的笔记会优先排在列表顶部</view>
+    </view>
+    <view class="switch {{starred ? 'on' : ''}}">
+      <view class="switch-knob"></view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="footer">
+    <button class="btn btn-plain" bindtap="onCancel">取消</button>
+    <button class="btn save-btn" bindtap="onSave">保存</button>
+  </view>
+</view>

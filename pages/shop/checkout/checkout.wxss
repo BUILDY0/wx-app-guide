@@ -1,0 +1,254 @@
+/* pages/shop/checkout/checkout.wxss */
+
+.container {
+  /* 底部留出 submit-bar 高度（110rpx）+ 安全区，避免内容被遮挡 */
+  padding-bottom: calc(200rpx + env(safe-area-inset-bottom));
+}
+
+/* 收货地址 */
+.address-card {
+  position: relative;
+  border-left: 8rpx solid var(--primary);
+}
+
+.address-line {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 8rpx;
+}
+
+.addr-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-right: 18rpx;
+}
+
+.addr-phone {
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+
+.addr-detail {
+  font-size: 26rpx;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.addr-tip {
+  font-size: 22rpx;
+  color: var(--text-3);
+  margin-top: 8rpx;
+}
+
+/* section title */
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-bottom: 18rpx;
+}
+
+/* 商品 */
+.goods-item {
+  display: flex;
+  padding: 16rpx 0;
+  border-top: 1rpx solid var(--border);
+}
+
+.goods-item:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.goods-cover {
+  width: 130rpx;
+  height: 130rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70rpx;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+
+.goods-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  color: var(--text-1);
+}
+
+.goods-desc {
+  font-size: 24rpx;
+  color: var(--text-3);
+  margin-top: 4rpx;
+}
+
+.goods-line {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14rpx;
+}
+
+.goods-price {
+  font-size: 28rpx;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.goods-count {
+  font-size: 24rpx;
+  color: var(--text-3);
+}
+
+/* 支付方式 */
+.pay-item {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 0;
+  border-top: 1rpx solid var(--border);
+}
+
+.pay-item:first-of-type { border-top: none; }
+
+.pay-icon {
+  font-size: 44rpx;
+  margin-right: 18rpx;
+}
+
+.pay-info {
+  flex: 1;
+}
+
+.pay-name {
+  font-size: 28rpx;
+  color: var(--text-1);
+  font-weight: 500;
+}
+
+.pay-desc {
+  font-size: 22rpx;
+  color: var(--text-3);
+  margin-top: 4rpx;
+}
+
+.radio {
+  width: 36rpx;
+  height: 36rpx;
+  border: 2rpx solid #ccc;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.radio.on {
+  border-color: var(--primary);
+}
+
+.radio-dot {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* 备注 */
+.remark-input {
+  width: 100%;
+  min-height: 120rpx;
+  font-size: 26rpx;
+  padding: 18rpx;
+  background: #fafbfc;
+  border-radius: 12rpx;
+  box-sizing: border-box;
+}
+
+/* 金额 */
+.amount-card .amount-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 26rpx;
+  color: var(--text-2);
+  padding: 10rpx 0;
+}
+
+.amount-card .total {
+  border-top: 1rpx dashed var(--border);
+  padding-top: 18rpx;
+  margin-top: 8rpx;
+  font-size: 28rpx;
+  color: var(--text-1);
+}
+
+.discount {
+  color: var(--success);
+}
+
+.pay-amount {
+  font-size: 36rpx;
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.rules {
+  font-size: 22rpx;
+  color: var(--text-3);
+  margin-top: 14rpx;
+  text-align: right;
+}
+
+/* 提交栏 */
+.submit-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110rpx;
+  padding: 0 24rpx calc(0rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+}
+
+.submit-amount {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+
+.submit-num {
+  font-size: 38rpx;
+  color: var(--danger);
+  font-weight: 700;
+  margin-left: 4rpx;
+}
+
+.submit-btn {
+  height: 84rpx;
+  padding: 0 60rpx;
+  border-radius: 42rpx;
+  background: linear-gradient(135deg, #ff5a5a, #ee0a24);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(238, 10, 36, 0.4);
+}
+
+.submit-btn::after { border: none; }
+
+.submit-btn[disabled] {
+  background: #ccc;
+  box-shadow: none;
+}

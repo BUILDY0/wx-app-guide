@@ -1,0 +1,124 @@
+/* pages/notes/edit/edit.wxss */
+
+.container {
+  /* 底部留出 footer 按钮区高度（约 130rpx）+ 安全区，避免内容被遮挡 */
+  padding-bottom: calc(220rpx + env(safe-area-inset-bottom));
+}
+
+.form-card {
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 8rpx 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.field {
+  position: relative;
+  padding: 24rpx 0 36rpx;
+}
+
+.title-input {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--text-1);
+  height: 70rpx;
+}
+
+.content-input {
+  font-size: 30rpx;
+  color: var(--text-1);
+  width: 100%;
+  min-height: 400rpx;
+  line-height: 1.7;
+}
+
+.counter {
+  position: absolute;
+  right: 0;
+  bottom: 8rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.hr {
+  height: 1rpx;
+  background: var(--border);
+  margin: 0;
+}
+
+.star-card {
+  margin-top: 24rpx;
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.star-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.star-desc {
+  font-size: 24rpx;
+  color: var(--text-3);
+  margin-top: 6rpx;
+}
+
+/* 自定义 switch */
+.switch {
+  width: 88rpx;
+  height: 50rpx;
+  border-radius: 50rpx;
+  background: #e5e7eb;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.switch.on {
+  background: var(--success);
+}
+
+.switch-knob {
+  position: absolute;
+  top: 4rpx;
+  left: 4rpx;
+  width: 42rpx;
+  height: 42rpx;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+}
+
+.switch.on .switch-knob {
+  transform: translateX(38rpx);
+}
+
+/* 底部按钮 */
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1rpx solid var(--border);
+}
+
+.footer .btn {
+  flex: 1;
+  height: 90rpx;
+  font-size: 30rpx;
+}
+
+.save-btn {
+  background: linear-gradient(135deg, #4f8cff, #6aa6ff);
+  box-shadow: 0 6rpx 16rpx rgba(79, 140, 255, 0.4);
+}

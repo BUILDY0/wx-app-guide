@@ -1,0 +1,67 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部 Banner -->
+  <view class="banner">
+    <view class="banner-bg"></view>
+    <view class="banner-content">
+      <view class="banner-title">{{appName}}</view>
+      <view class="banner-sub">从零到一掌握微信小程序开发</view>
+      <view class="banner-meta">
+        <view class="badge">v{{version}}</view>
+        <view class="badge ghost">教学示例</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 学习路径 -->
+  <view class="section-title">📚 学习路径</view>
+  <view class="card path-card">
+    <view class="path-item" wx:for="{{steps}}" wx:key="step">
+      <view class="path-num">{{item.step}}</view>
+      <view class="path-text">{{item.text}}</view>
+    </view>
+  </view>
+
+  <!-- 教学模块 -->
+  <view class="section-title">🧠 教学模块</view>
+  <view class="grid">
+    <view
+      class="grid-item"
+      wx:for="{{modules}}"
+      wx:key="title"
+      data-path="{{item.path}}"
+      bindtap="onEnterModule"
+      hover-class="grid-item-hover"
+    >
+      <view class="grid-icon" style="background: {{item.color}}1f; color: {{item.color}};">
+        {{item.icon}}
+      </view>
+      <view class="grid-title">{{item.title}}</view>
+      <view class="grid-desc">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <!-- 完整示例 -->
+  <view class="section-title">✨ 完整示例</view>
+  <view class="examples">
+    <view
+      class="example-card"
+      wx:for="{{examples}}"
+      wx:key="title"
+      data-path="{{item.path}}"
+      data-type="{{item.type}}"
+      bindtap="onEnterExample"
+      hover-class="example-card-hover"
+    >
+      <view class="example-icon" style="background: {{item.color}};">{{item.icon}}</view>
+      <view class="example-info">
+        <view class="example-title">{{item.title}}</view>
+        <view class="example-desc">{{item.desc}}</view>
+      </view>
+      <view class="example-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="tips">💡 提示：每个页面的代码注释都写得很详细，建议边运行边对照源码学习</view>
+</view>

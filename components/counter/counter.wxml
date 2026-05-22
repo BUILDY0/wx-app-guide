@@ -1,0 +1,12 @@
+<!-- components/counter/counter.wxml -->
+<view class="g-counter ext-class {{disabled ? 'is-disabled' : ''}}">
+  <view
+    class="g-counter__btn {{_value <= min ? 'is-end' : ''}}"
+    bindtap="onMinus"
+  >−</view>
+  <view class="g-counter__num">{{_value}}</view>
+  <view
+    class="g-counter__btn {{_value >= max ? 'is-end' : ''}}"
+    bindtap="onPlus"
+  >+</view>
+</view>

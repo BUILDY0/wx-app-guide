@@ -1,0 +1,106 @@
+<!-- pages/api-demo/api-demo.wxml -->
+<view class="container">
+  <!-- 1) 界面交互 -->
+  <view class="group">
+    <view class="group-title">
+      <text class="emoji">🎨</text> 界面交互
+    </view>
+    <view class="group-grid">
+      <button class="api-btn" bindtap="onShowToast">Toast</button>
+      <button class="api-btn" bindtap="onShowLoading">Loading</button>
+      <button class="api-btn" bindtap="onShowModal">Modal</button>
+      <button class="api-btn" bindtap="onShowActionSheet">ActionSheet</button>
+    </view>
+  </view>
+
+  <!-- 2) 本地存储 -->
+  <view class="group">
+    <view class="group-title">
+      <text class="emoji">💾</text> 本地存储 Storage
+    </view>
+    <view class="card">
+      <input
+        class="input"
+        placeholder="输入要保存的内容"
+        value="{{storageInput}}"
+        bindinput="onStorageInput"
+      />
+      <view class="row">
+        当前缓存值：<text class="hl">{{storageValue || '（空）'}}</text>
+      </view>
+      <view class="actions">
+        <button class="btn" bindtap="onSaveStorage">保存</button>
+        <button class="btn btn-plain" bindtap="onClearStorage">清除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3) 网络请求 -->
+  <view class="group">
+    <view class="group-title">
+      <text class="emoji">🌐</text> 网络请求 wx.request
+    </view>
+    <view class="card">
+      <view class="hint">
+        请求 jsonplaceholder.typicode.com（开发者工具中需勾选"不校验合法域名"）
+      </view>
+      <button
+        class="btn btn-block"
+        bindtap="onRequest"
+        loading="{{requestLoading}}"
+        disabled="{{requestLoading}}"
+      >
+        {{requestLoading ? '请求中...' : '发起请求'}}
+      </button>
+      <view class="code-box" wx:if="{{requestResult}}">
+        <text class="code-text">{{requestResult}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4) 设备信息 -->
+  <view class="group">
+    <view class="group-title">
+      <text class="emoji">📱</text> 设备信息
+    </view>
+    <view class="card">
+      <button class="btn btn-plain" bindtap="onGetDeviceInfo">获取系统信息</button>
+      <view class="info-list" wx:if="{{deviceInfo}}">
+        <view
+          class="info-item"
+          wx:for="{{deviceInfo}}"
+          wx:key="*this"
+          wx:for-item="value"
+          wx:for-index="key"
+        >
+          <view class="info-key">{{key}}</view>
+          <view class="info-value">{{value}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5) 其他实用 API -->
+  <view class="group">
+    <view class="group-title">
+      <text class="emoji">🧰</text> 其他实用 API
+    </view>
+    <view class="group-grid">
+      <button class="api-btn" bindtap="onCopy">复制文本</button>
+      <button class="api-btn" bindtap="onVibrate">短振动</button>
+      <button class="api-btn" bindtap="onChooseImage">选择图片</button>
+    </view>
+
+    <view class="image-list" wx:if="{{images.length > 0}}">
+      <image
+        class="image-item"
+        wx:for="{{images}}"
+        wx:key="*this"
+        src="{{item}}"
+        mode="aspectFill"
+        data-url="{{item}}"
+        bindtap="onPreviewImage"
+      />
+    </view>
+  </view>
+</view>

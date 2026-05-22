@@ -1,0 +1,49 @@
+<!-- pages/about/about.wxml -->
+<view class="container">
+  <!-- 应用信息 -->
+  <view class="profile">
+    <view class="avatar">📘</view>
+    <view class="app-name">{{appName}}</view>
+    <view class="app-version">v{{version}}</view>
+    <view class="app-slogan">从零到一，掌握微信小程序开发</view>
+  </view>
+
+  <!-- 知识点速查 -->
+  <view class="section">
+    <view class="section-title">📚 知识点速查</view>
+    <view class="card knowledge-card">
+      <view class="kn-item" wx:for="{{knowledge}}" wx:key="title">
+        <view class="kn-title">{{item.title}}</view>
+        <view class="kn-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 资源 -->
+  <view class="section">
+    <view class="section-title">🔗 学习资源</view>
+    <view class="card">
+      <view class="link-item" bindtap="onCopyDocLink">
+        <view class="link-info">
+          <view class="link-name">官方文档</view>
+          <view class="link-url">developers.weixin.qq.com</view>
+        </view>
+        <view class="link-action">复制</view>
+      </view>
+      <view class="hr"></view>
+      <view class="link-item">
+        <view class="link-info">
+          <view class="link-name">开发者工具下载</view>
+          <view class="link-url">在浏览器搜索"微信开发者工具"</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 危险操作 -->
+  <view class="section">
+    <button class="danger-btn" bindtap="onClearStorage">清除示例数据</button>
+  </view>
+
+  <view class="copyright">© Made with ❤ for new comers</view>
+</view>

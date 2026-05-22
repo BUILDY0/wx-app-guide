@@ -1,0 +1,233 @@
+/* pages/index/index.wxss */
+
+/* ========== 顶部 Banner ========== */
+.banner {
+  position: relative;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 32rpx;
+  height: 280rpx;
+  box-shadow: 0 8rpx 28rpx rgba(79, 140, 255, 0.25);
+}
+
+.banner-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #4f8cff 0%, #6aa6ff 60%, #7bb8ff 100%);
+}
+
+.banner-bg::before,
+.banner-bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+.banner-bg::before {
+  width: 280rpx;
+  height: 280rpx;
+  right: -80rpx;
+  top: -100rpx;
+}
+.banner-bg::after {
+  width: 180rpx;
+  height: 180rpx;
+  left: -40rpx;
+  bottom: -60rpx;
+}
+
+.banner-content {
+  position: relative;
+  padding: 40rpx 36rpx;
+  color: #fff;
+}
+
+.banner-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.banner-sub {
+  font-size: 26rpx;
+  opacity: 0.9;
+  margin-top: 12rpx;
+}
+
+.banner-meta {
+  display: flex;
+  margin-top: 28rpx;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 24rpx;
+  font-size: 22rpx;
+  background: rgba(255, 255, 255, 0.25);
+  margin-right: 12rpx;
+}
+
+.badge.ghost {
+  background: transparent;
+  border: 1rpx solid rgba(255, 255, 255, 0.6);
+}
+
+/* ========== 章节标题 ========== */
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-1);
+  margin: 24rpx 8rpx 16rpx;
+}
+
+/* ========== 学习路径卡片 ========== */
+.path-card {
+  padding: 8rpx 28rpx;
+}
+
+.path-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.path-item:last-child {
+  border-bottom: none;
+}
+
+.path-num {
+  flex-shrink: 0;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 24rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.path-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--text-1);
+  line-height: 1.6;
+}
+
+/* ========== 教学模块网格 ========== */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.grid-item {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s;
+}
+
+.grid-item-hover {
+  transform: scale(0.97);
+}
+
+.grid-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  margin-bottom: 18rpx;
+}
+
+.grid-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-bottom: 6rpx;
+}
+
+.grid-desc {
+  font-size: 22rpx;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+/* ========== 完整示例 ========== */
+.examples {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.example-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 26rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s;
+}
+
+.example-card-hover {
+  transform: scale(0.98);
+}
+
+.example-icon {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  color: #fff;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.example-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.example-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.example-desc {
+  font-size: 24rpx;
+  color: var(--text-3);
+  margin-top: 6rpx;
+}
+
+.example-arrow {
+  font-size: 50rpx;
+  color: var(--text-3);
+  font-weight: 300;
+  margin-left: 12rpx;
+}
+
+/* ========== 底部提示 ========== */
+.tips {
+  margin-top: 40rpx;
+  padding: 20rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--text-3);
+  background: #fff;
+  border-radius: 16rpx;
+  border: 1rpx dashed var(--border);
+}

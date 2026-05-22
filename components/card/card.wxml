@@ -1,0 +1,28 @@
+<!--
+  components/card/card.wxml
+  - 默认 slot：放卡片主体内容
+  - 具名 slot "extra"：放在头部右侧，常用于放操作按钮
+  - 具名 slot "footer"：放在底部
+-->
+<view class="g-card {{compact ? 'compact' : ''}}">
+  <!-- 头部：仅当 title / subtitle / extra 任一存在时显示 -->
+  <view class="g-card__head" wx:if="{{title || subtitle}}">
+    <view class="g-card__title-wrap">
+      <view class="g-card__title" wx:if="{{title}}">{{title}}</view>
+      <view class="g-card__subtitle" wx:if="{{subtitle}}">{{subtitle}}</view>
+    </view>
+    <view class="g-card__extra">
+      <slot name="extra"></slot>
+    </view>
+  </view>
+
+  <!-- 主体内容（默认 slot） -->
+  <view class="g-card__body">
+    <slot></slot>
+  </view>
+
+  <!-- 底部 -->
+  <view class="g-card__footer">
+    <slot name="footer"></slot>
+  </view>
+</view>
